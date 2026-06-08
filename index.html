@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>058705797 — Azka Dwi Naufansyah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f0e8d8;
+      --muted: #6b6b80;
+      --border: rgba(201,168,76,0.18);
+      --glow: rgba(201,168,76,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.6;
+    }
+
+    /* Ambient glow */
+    .ambient {
+      position: fixed;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      pointer-events: none; z-index: 0;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .ambient-2 {
+      width: 400px; height: 400px;
+      bottom: -100px; left: -100px;
+      top: auto; right: auto;
+      animation-delay: -6s;
+    }
+    @keyframes drift {
+      from { transform: translate(0,0); }
+      to   { transform: translate(30px, 40px); }
+    }
+
+    /* ─── Layout ─── */
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* ─── Header ─── */
+    header {
+      padding: 4rem 0 3rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .id-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      background: var(--glow);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 1.2rem;
+    }
+
+    .divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 2rem 0;
+    }
+
+    /* ─── URL Banner ─── */
+    .url-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.4rem;
+      border-radius: 4px;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .url-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .url-value {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      word-break: break-all;
+    }
+
+    /* ─── Info Grid ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+    .card:hover::before { opacity: 1; }
+
+    .card:nth-child(1) { animation-delay: 0.15s; }
+    .card:nth-child(2) { animation-delay: 0.25s; }
+    .card:nth-child(3) { animation-delay: 0.35s; }
+    .card:nth-child(4) { animation-delay: 0.45s; }
+    .card:nth-child(5) { animation-delay: 0.55s; }
+    .card:nth-child(6) { animation-delay: 0.65s; }
+
+    .card-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .card-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+
+    .card-value.highlight {
+      color: var(--gold-light);
+    }
+
+    /* ─── Wide card ─── */
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+
+    /* ─── About Section ─── */
+    .about-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.8s 0.55s ease both;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .about-text {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: rgba(240,232,216,0.75);
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      animation: fadeUp 0.8s 0.8s ease both;
+    }
+
+    .footer-id {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .footer-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      margin: 0 0.5rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ambient"></div>
+<div class="ambient ambient-2"></div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="id-tag">ID · 058705797</div>
+    <h1>Azka Dwi<br/><em>Naufansyah</em></h1>
+    <p class="subtitle">Personal Identity Record &mdash; Web Profile</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="url-banner">
+    <div class="url-label">Alamat Web Server</div>
+    <div class="url-value">www.[058705797_Azka Dwi Naufansyah].com</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="card-icon">👤</span>
+      <div class="card-label">Nama Lengkap</div>
+      <div class="card-value">Azka Dwi Naufansyah</div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🆔</span>
+      <div class="card-label">Nomor Identitas</div>
+      <div class="card-value highlight">058705797</div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🌐</span>
+      <div class="card-label">Domain</div>
+      <div class="card-value" style="font-size:0.85rem;">www.[058705797_Azka Dwi Naufansyah].com</div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">📄</span>
+      <div class="card-label">Berkas Utama</div>
+      <div class="card-value">index.html</div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🖥️</span>
+      <div class="card-label">Tipe Server</div>
+      <div class="card-value">Web Server / Static Host</div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">📅</span>
+      <div class="card-label">Tahun</div>
+      <div class="card-value highlight">2026</div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="section-title">Tentang</div>
+    <p class="about-text">
+      Halaman ini merupakan profil resmi milik <strong style="color:var(--cream);">Azka Dwi Naufansyah</strong>
+      dengan nomor identitas <strong style="color:var(--gold-light);">058705797</strong>.
+      Web server ini diakses melalui alamat
+      <code style="color:var(--gold-light); font-size:0.82em;">www.[058705797_Azka Dwi Naufansyah].com</code>
+      dan menyajikan informasi identitas resmi pemilik domain.
+      File ini merupakan halaman indeks utama (index.html) dari web server tersebut.
+    </p>
+  </div>
+
+  <footer>
+    <span class="footer-id">
+      <span class="footer-dot"></span>
+      058705797 &nbsp;·&nbsp; Azka Dwi Naufansyah
+    </span>
+    <span class="footer-id">index.html &nbsp;·&nbsp; 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
